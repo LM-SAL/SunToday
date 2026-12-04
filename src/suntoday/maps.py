@@ -13,6 +13,7 @@ from astropy.io import fits
 from matplotlib import colors
 from sunpy.coordinates import get_earth
 from sunpy.map import coordinate_is_on_solar_disk, get_observer_meta
+from sunpy.sun.constants import radius as solar_radius
 from sunpy.time import parse_time
 
 from suntoday.constants import AIA_FITS_ONLY_WAVELENGTHS, HMI_NORM_GAUSS
@@ -88,7 +89,10 @@ def create_hmi_synoptic_map(file: Path) -> smap.GenericMap:
     header["CUNIT1"] = header["CUNIT2"] = "deg"
     date = parse_time(header["T_OBS"]).utc
     header["DATE-OBS"] = date.isot
-    header.update(get_observer_meta(get_earth(date)))
+    # JSOC's synoptic header has no solar radius. State the one sunpy would
+    # assume, or it logs that assumption on every coordinate frame it builds:
+    # thousands of lines per PFSS trace.
+    header.update(get_observer_meta(get_earth(date), rsun=solar_radius))
     return smap.GenericMap(data, header)
 
 
