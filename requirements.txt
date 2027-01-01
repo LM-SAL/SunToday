@@ -1,6 +1,6 @@
 aiapy==0.12.1
 astropy==8.0.3
-boto3==1.44.12
+boto3==1.45.8
 fsspec==2026.9.0
 loguru==0.8.0
 # Held below 3.11: it draws every large image through a path that adds about
@@ -9,15 +9,15 @@ matplotlib==3.10.9
 # No Python 3.14 wheel, so it compiles from source and needs the cairo headers.
 mplcairo==0.6.1
 numpy==2.5.5
-pandas==3.1.1
+pandas==3.1.2
 pillow==13.0.0
 psycopg2-binary==2.9.13
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 pydantic==2.14.4
 requests==2.34.2
 schedule==1.2.2
-sentry-sdk==3.0.1
+sentry-sdk==3.1.0
 sqlalchemy-utils==0.43.0
-sqlalchemy==2.1.9
+sqlalchemy==2.1.10
 sunkit-magex==1.2.0
-sunpy[map,timeseries]==8.0.1
+sunpy[map,timeseries]==8.0.2
